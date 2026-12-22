@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import Backstage from '../components/Backstage.astro';
+import PanelView from '../components/PanelView.astro';
+import ShopHeader from '../components/ShopHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StoreView from '../components/StoreView.astro';
+import '../styles/global.css';
+
+const tabs = [
+	{ id: 'loja', label: 'Loja' },
+	{ id: 'painel', label: 'Painel da loja' },
+];
+const views = { loja: StoreView, painel: PanelView };
+---
+
+<BaseLayout
+	title="Una · front-end da order-pipeline, do Trindade"
+	description="Compre numa loja de cerâmica fictícia e acompanhe o pedido por dentro da order-pipeline, dois serviços em Java que conversam por fila: o pedido entra na hora e o pagamento tenta de novo sozinho. Tudo simulado no navegador."
+	themeColor="#1c2246"
+	icon="favicon.svg"
+	ogImage="og.png"
+>
+	<Font slot="head" cssVariable="--font-young" />
+	<Font slot="head" cssVariable="--font-onest" />
+	<ShopHeader tabs={tabs} />
+	<main id="conteudo" class="wrap main">
+		{tabs.map((tab, index) => {
+			const View = views[tab.id as keyof typeof views];
+			return (
+				<section
+					role="tabpanel"
+					id={`painel-${tab.id}`}
+					aria-labelledby={`tab-${tab.id}`}
+					hidden={index !== 0}
+				>
+					<View />
+				</section>
+			);
+		})}
+	</main>
+	<SiteFooter />
+	<Backstage />
+</BaseLayout>
+
+<script>
+	import '../scripts/pedidos';
+</script>
+
+<style>
+	.main {
+		padding-block: 40px 72px;
+	}
+</style>
